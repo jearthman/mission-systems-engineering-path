@@ -1,6 +1,14 @@
 import type { DeckSatellitePoint, TleRecord } from "@/types/satellite";
 import * as satellite from "satellite.js";
 
+/**
+ * Converts TLE records into deck.gl-ready geodetic point coordinates.
+ *
+ * @param tleRecords Satellite elements in standard two-line element format.
+ * @param when Timestamp used for orbit propagation.
+ * @returns Satellite points with `[lon, lat, altMeters]` positions.
+ * @remarks Records that fail propagation at `when` are skipped.
+ */
 export function tleToDeckPoints(
   tleRecords: TleRecord[],
   when = new Date(),

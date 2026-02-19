@@ -1,5 +1,12 @@
 import type { TleRecord } from "@/types/satellite";
 
+/**
+ * Fetches a named CelesTrak TLE group and parses it into structured records.
+ *
+ * @param group CelesTrak group identifier (for example, `active`).
+ * @returns Parsed TLE records in three-line chunks: name, line1, line2.
+ * @throws Error when the upstream HTTP request fails.
+ */
 export async function fetchTleGroup(group = "active"): Promise<TleRecord[]> {
   const url = `https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=tle`;
   const response = await fetch(url);

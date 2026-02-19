@@ -2,7 +2,17 @@ import { useEffect, useRef } from "react";
 import * as Cesium from "cesium";
 import "cesium/Build/Cesium/Widgets/widgets.css";
 
-export function CesiumCanvas() {
+type CesiumCanvasProps = {
+  onViewerReady: (viewer: Cesium.Viewer) => void;
+};
+
+/**
+ * Creates and owns a Cesium Viewer mounted in a full-viewport container.
+ *
+ * @returns A `div` that Cesium uses as its rendering host.
+ * @remarks Initializes Cesium Ion token, quality settings, and default camera view.
+ */
+export function CesiumCanvas({ onViewerReady }: CesiumCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const viewerRef = useRef<Cesium.Viewer | null>(null);
 
@@ -59,6 +69,7 @@ export function CesiumCanvas() {
     });
 
     viewerRef.current = viewer;
+    onViewerReady?.(viewer);
 
     return () => {
       viewerRef.current?.destroy();
